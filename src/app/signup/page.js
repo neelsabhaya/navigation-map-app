@@ -13,11 +13,9 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  // Handle Email/Password Sign Up
   const handleSignup = async (e) => {
     e.preventDefault();
 
-    // Validation
     if (!email || !password || !confirmPassword) {
       setError('Please fill in all fields');
       return;
@@ -44,18 +42,14 @@ export default function SignupPage() {
         setError('Email already in use');
       } else if (error.code === 'auth/invalid-email') {
         setError('Invalid email address');
-      } else if (error.code === 'auth/weak-password') {
-        setError('Password is too weak');
       } else {
         setError('Failed to create account. Please try again.');
       }
-      console.error('Sign up error:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  // Handle Google Sign Up
   const handleGoogleSignup = async () => {
     setLoading(true);
     setError('');
@@ -64,7 +58,6 @@ export default function SignupPage() {
       router.push('/dashboard');
     } catch (error) {
       setError('Failed to sign up with Google. Please try again.');
-      console.error('Google sign up error:', error);
     } finally {
       setLoading(false);
     }
@@ -73,27 +66,20 @@ export default function SignupPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 px-4">
       <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
-        {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
-            🚀 Get Started
-          </h1>
+          <h1 className="text-4xl font-bold text-gray-800 mb-2">🚀 Get Started</h1>
           <p className="text-gray-600">Create your account</p>
         </div>
 
-        {/* Error Message */}
         {error && (
           <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded">
             <p className="text-red-700 text-sm">{error}</p>
           </div>
         )}
 
-        {/* Signup Form */}
         <form onSubmit={handleSignup} className="mb-6">
           <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">
-              Email Address
-            </label>
+            <label className="block text-gray-700 font-semibold mb-2">Email Address</label>
             <input
               type="email"
               placeholder="your@email.com"
@@ -106,9 +92,7 @@ export default function SignupPage() {
           </div>
 
           <div className="mb-4">
-            <label className="block text-gray-700 font-semibold mb-2">
-              Password
-            </label>
+            <label className="block text-gray-700 font-semibold mb-2">Password</label>
             <input
               type="password"
               placeholder="••••••••"
@@ -122,9 +106,7 @@ export default function SignupPage() {
           </div>
 
           <div className="mb-6">
-            <label className="block text-gray-700 font-semibold mb-2">
-              Confirm Password
-            </label>
+            <label className="block text-gray-700 font-semibold mb-2">Confirm Password</label>
             <input
               type="password"
               placeholder="••••••••"
@@ -145,7 +127,6 @@ export default function SignupPage() {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-300"></div>
@@ -155,7 +136,6 @@ export default function SignupPage() {
           </div>
         </div>
 
-        {/* Google Sign Up */}
         <button
           onClick={handleGoogleSignup}
           disabled={loading}
@@ -170,14 +150,10 @@ export default function SignupPage() {
           {loading ? 'Loading...' : 'Sign up with Google'}
         </button>
 
-        {/* Sign In Link */}
         <div className="text-center border-t pt-6">
           <p className="text-gray-600">
             Already have an account?{' '}
-            <Link 
-              href="/" 
-              className="text-blue-500 font-semibold hover:text-blue-600 transition"
-            >
+            <Link href="/" className="text-blue-500 font-semibold hover:text-blue-600 transition">
               Sign in here
             </Link>
           </p>

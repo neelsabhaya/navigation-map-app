@@ -1,28 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import { AuthProvider } from "@/context/AuthContext";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { AuthProvider } from '@/context/AuthContext';
+import './globals.css';
 
 export const metadata = {
-  title: "Navigation Map Appp",
-  description: "Advanced city navigation and travel cost guidance application",
+  title: 'Navigation Map App',
+  description: 'Advanced city navigation and travel cost guidance',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body>
         <AuthProvider>
           {children}
         </AuthProvider>
