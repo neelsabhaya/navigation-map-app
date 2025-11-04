@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import MapControls from '@/components/MapControls';
 import RoutePanel from '@/components/RoutePanel';
 import { getRoute } from '@/services/routingService';
+import SearchBar from "@/components/SearchBar";
+
 
 const Map = dynamic(() => import('@/components/Map'), {
   ssr: false,
@@ -144,6 +146,7 @@ export default function MapPage() {
 
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-blue-100 to-purple-100">
+      <SearchBar onResultSelect={coords => setCenter([coords.lat, coords.lng])} />
       {/* Header */}
       <header className="bg-white shadow-md z-20 shrink-0">
         <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
